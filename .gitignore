@@ -1,0 +1,7 @@
+.next
+node_modules
+.env.local
+.env*.local
+dev.out.log
+dev.err.log
+*.tsbuildinfo
