@@ -4,14 +4,9 @@ ApplyPilot is a production-quality SaaS-style web app for students tracking inte
 
 This project demonstrates full-stack SaaS development with authentication, relational database design, protected routes, CRUD workflows, analytics dashboards, file uploads, filtering/search, activity logs, and responsive UI.
 
-## Screenshots
+![Adding an application and moving it through the board](docs/screenshots/demo.gif)
 
-Add screenshots after running locally:
-
-- `docs/screenshots/landing.png`
-- `docs/screenshots/dashboard.png`
-- `docs/screenshots/applications.png`
-- `docs/screenshots/application-detail.png`
+*Sample data. Full video: [docs/screenshots/demo.mp4](docs/screenshots/demo.mp4).*
 
 ## Features
 

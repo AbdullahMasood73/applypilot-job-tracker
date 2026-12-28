@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { calculateDashboardStats, isUpcomingDate } from "@/lib/analytics/dashboard";
-import type { Application } from "@/lib/types/database";
+import type { Application, Event } from "@/lib/types/database";
 import { applicationSchema, applyStatusTransition } from "@/lib/validators/application";
 
 function app(overrides: Partial<Application>): Application {
@@ -64,5 +64,16 @@ assert.equal(stats.totalApplications, 4);
 assert.equal(stats.applicationsThisMonth, 3);
 assert.equal(stats.responseRate, 67);
 assert.equal(stats.upcomingDeadlines.length, 1);
+
+// One booked interview, one coding test, and one application marked "interview" without a booking: two interviews.
+const event = (application_id: string, event_type: Event["event_type"]) =>
+  ({ id: crypto.randomUUID(), application_id, event_type, starts_at: "2026-05-27T09:00:00Z", completed: false }) as Event;
+const interviewStats = calculateDashboardStats(
+  [app({ id: "booked", status: "interview" }), app({ id: "unbooked", status: "interview" }), app({ id: "test", status: "online_assessment" })],
+  [event("booked", "technical interview"), event("test", "online assessment")],
+  [],
+  new Date("2026-05-25T00:00:00Z")
+);
+assert.equal(interviewStats.interviewsScheduled, 2);
 
 console.log("All tests passed");

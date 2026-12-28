@@ -10,7 +10,7 @@ export function StatusChart({ data }: { data: { status: string; total: number }[
   return (
     <ResponsiveContainer width="100%" height={260}>
       <PieChart>
-        <Pie data={data} dataKey="total" nameKey="status" outerRadius={92} label={({ status }) => getStatusLabel(status)}>
+        <Pie data={data} dataKey="total" nameKey="status" outerRadius={74} label={({ status }) => getStatusLabel(status)}>
           {data.map((entry, index) => <Cell key={entry.status} fill={palette[index % palette.length]} />)}
         </Pie>
         <Tooltip formatter={(value, name) => [value, getStatusLabel(String(name))]} />

@@ -28,6 +28,10 @@ export function calculateDashboardStats(applications: Application[], events: Eve
   const followUpsDue = applications.filter((app) => !terminalStatuses.has(app.status) && isUpcomingDate(app.follow_up_date, today));
   const upcomingInterviews = events.filter((event) => !event.completed && isUpcomingDate(event.starts_at, today));
 
+  const bookedInterviews = upcomingInterviews.filter((event) => /interview|phone screen/.test(event.event_type));
+  const bookedIds = new Set(bookedInterviews.map((event) => event.application_id));
+  const unbookedInterviews = applications.filter((app) => app.status === "interview" && !bookedIds.has(app.id));
+
   const byStatus = applications.reduce<Record<string, number>>((acc, app) => {
     acc[app.status] = (acc[app.status] ?? 0) + 1;
     return acc;
@@ -43,7 +47,7 @@ export function calculateDashboardStats(applications: Application[], events: Eve
   return {
     totalApplications: applications.length,
     applicationsThisMonth,
-    interviewsScheduled: applications.filter((app) => app.status === "interview").length + upcomingInterviews.length,
+    interviewsScheduled: bookedInterviews.length + unbookedInterviews.length,
     offers: applications.filter((app) => app.status === "offer").length,
     rejected: applications.filter((app) => app.status === "rejected").length,
     responseRate: eligible === 0 ? 0 : Math.round((responses / eligible) * 100),
